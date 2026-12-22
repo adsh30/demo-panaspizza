@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es" style="--background:#f8f6ef">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ef">
+<title>Panas Delivery Pizza · Menú</title>
+<link rel="stylesheet" href="./menu.css">
+<link rel="stylesheet" href="./theme.css?v=1.0.1">
+<script type="module">
+ import {mountMenu} from './app.js'
+ import {menu,slides} from './menu.js?v=1.0.1'
+ import config from './config.js?v=1.0.1'
+ mountMenu(config,menu,slides)
+</script>
+<body>
+<button id="cover"><img src="./portada.jpg" alt="Panas Delivery Pizza"><span>Ver menú →</span></button>
+<header>
+<a id="logo" ><span>Panas Delivery Pizza<small>El menú más pana</small></span></a>
+<button id="open"><svg viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h15"/></svg><span>Ver menú<svg class="waves" aria-hidden="true" viewBox="0 0 72 12"><path d="M2 3 Q10 0 19 3 T36 3 T53 3 T70 3"/><path d="M2 3 Q10 0 19 3 T36 3 T53 3 T70 3"/></svg></span></button>
+<button id="order"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3L4 7ZM8 10V5a4 4 0 0 1 8 0v5"/></svg><span>Mi pedido</span><b>0</b></button>
+</header>
+<main aria-live="polite">
+<div id="copy"><small id="type"></small><h1></h1><p></p><div class="actions"><strong></strong><button id="add">Agregar <span>＋</span></button></div></div>
+
+<button class="arrow" id="prev" aria-label="Anterior"></button>
+<button id="photo" aria-label="Ver siguiente plato"><img alt="" draggable="false"></button>
+<button class="arrow" id="next" aria-label="Siguiente"></button>
+</main>
+<footer><nav aria-label="Categorías"></nav><div id="controls"><button id="autoplay" aria-label="Pausar carrusel"><small></small><svg aria-hidden="true" viewBox="0 0 16 16"><path/></svg></button><button id="zoom" aria-label="Ampliar fotografía"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M6 10h8M10 6v8"/></svg></button></div></footer>
+<dialog><header><h2></h2><button aria-label="Cerrar">×</button></header><section></section></dialog>
+</body></html>
