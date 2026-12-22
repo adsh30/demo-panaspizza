@@ -68,8 +68,31 @@ main:has(#photo img:first-child[src$="/nestea.webp"]) #add::after{
  clip-path:polygon(0 50%,40% 0,50% 17%,32% 38%,100% 38%,100% 62%,32% 62%,50% 83%,40% 100%)
 }
 @media(prefers-reduced-motion:no-preference){
- body:not(:has(#cover,dialog[open])) #add::after{animation:saludo 3.6s ease-in-out infinite}
- body:not(:has(#cover,dialog[open])) #add::before{animation:indicar 3.6s ease-in-out infinite}
+ body{overflow-x:clip}
+ .actions{--entrada:llegarPizza;--paso:pasoPizza;--flecha:indicarPizza;--recorrido:min(24vw,145px)}
+ main:has(#photo img:first-child[src$="/nestea.webp"]) .actions{
+  --entrada:llegarVaso;--paso:pasoVaso;--flecha:indicarVaso
+ }
+ body:not(:has(#cover)) #add::after{
+  animation:var(--entrada) 1.2s linear, var(--paso) .6s ease-in-out 2, saludo 3.6s 1.2s ease-in-out infinite
+ }
+ body:not(:has(#cover)) #add::before{
+  animation:var(--flecha) 1.2s linear, indicar 3.6s 1.2s ease-in-out infinite
+ }
+ @keyframes llegarPizza{from{translate:var(--recorrido) 0;opacity:0}25%{opacity:1}to{translate:0 0}}
+ @keyframes llegarVaso{from{translate:var(--recorrido) 0;opacity:0}25%{opacity:1}to{translate:0 0}}
+ @keyframes pasoPizza{
+  0%,50%,100%{transform:none}
+  25%{transform:translateY(-6px) rotate(-9deg)}
+  75%{transform:translateY(-5px) rotate(8deg)}
+ }
+ @keyframes pasoVaso{
+  0%,50%,100%{transform:none}
+  25%{transform:translateY(-5px) rotate(-12deg)}
+  75%{transform:translateY(-6px) rotate(6deg)}
+ }
+ @keyframes indicarPizza{0%,86%{opacity:0}100%{opacity:.8}}
+ @keyframes indicarVaso{0%,86%{opacity:0}100%{opacity:.8}}
  @keyframes saludo{0%,34%,100%{transform:none}12%,24%{transform:translate(-4px,-2px) rotate(-9deg)}18%{transform:translateY(-2px) rotate(-3deg)}}
  @keyframes indicar{0%,36%,100%{opacity:.8;transform:translateX(5px)}12%,24%{opacity:1;transform:translateX(-2px) scale(1.12)}18%{transform:translateX(2px)}}
 }
