@@ -1,5 +1,5 @@
 export default {
-  id:'panas-pizza',cartVersion:1,engine:'1.2.0',version:'1.1.0',transition:'orbit',
+  id:'panas-pizza',cartVersion:1,engine:'1.2.0',version:'1.2.0',transition:'orbit',
   name:'Panas Delivery Pizza',subtitle:'El menú más pana',
   background:'#f8f6ef',locale:'es-VE',symbol:'$',
   autoplay:true,intervalMs:10_000,
