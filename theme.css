@@ -110,3 +110,31 @@ img[src$="/pesto.webp"]{clip-path:circle(47% at 50% 49%)}
  #cover img{object-position:top;mask-image:linear-gradient(black calc(141vw - 4px),transparent 141vw)}
  #cover span{bottom:calc((100dvh - 141vw)*.5);transform:translateY(25%)}
 }
+
+/* La rueda queda detrás del plato, sin modificar el área táctil. */
+h1 span{display:block}
+h1 span:first-child{color:var(--ink)}
+#photo img{transition:none}
+#photo:hover img{transform:none}
+#photo::before{
+ content:"";grid-area:1/1;width:min(104cqw,100cqh);aspect-ratio:1;
+ background:repeating-conic-gradient(var(--ink) 0deg .6deg,transparent .6deg 6deg);
+ mask:radial-gradient(closest-side,transparent 96%,black 96.5% 99%,transparent 100%);
+ opacity:.25;pointer-events:none
+}
+@media(max-width:760px) and (orientation:portrait){
+ main{touch-action:pinch-zoom}
+ .actions strong{width:6.65em;text-align:right}
+ dialog header{padding-block:12px}
+ section{padding-top:14px}
+ article{padding-block:11px}
+ section>button:last-child{margin-top:14px}
+ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}
+ section{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ @media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:subir .38s cubic-bezier(.2,.8,.25,1)}
+  dialog[open]::backdrop{animation:oscurecer .3s ease-out}
+  @keyframes subir{from{transform:translateY(100%)}}
+  @keyframes oscurecer{from{opacity:0}}
+ }
+}
